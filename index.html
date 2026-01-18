@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI戦略秘書パートナー | 飯田幸子 - あなたに、経営の「余白」を。</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; color: #333; }
+        h1, h2, .serif { font-family: 'Noto Serif JP', serif; }
+        
+        /* Gold Theme (Default) */
+        :root {
+            --primary: #C5A059;
+            --primary-dark: #9D7E3F;
+            --secondary: #1A2E44;
+            --accent: #F4F1E8;
+        }
+        
+        .theme-burgundy {
+            --primary: #C5A059;
+            --primary-dark: #9D7E3F;
+            --secondary: #8E3B46;
+            --accent: #F9F5F0;
+        }
+        
+        .theme-royal {
+            --primary: #C5A059;
+            --primary-dark: #9D7E3F;
+            --secondary: #1E3A8A;
+            --accent: #F9F5F0;
+        }
+        
+        .bg-primary { background-color: var(--primary); }
+        .text-primary { color: var(--primary); }
+        .border-primary { border-color: var(--primary); }
+        .bg-secondary { background-color: var(--secondary); }
+        .text-secondary { color: var(--secondary); }
+        .bg-accent { background-color: var(--accent); }
+        
+        .hero-image {
+            background: linear-gradient(135deg, var(--accent) 0%, #fff 100%);
+        }
+        
+        .theme-selector {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 100;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .theme-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            cursor: pointer;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .theme-btn:hover { transform: scale(1.1); }
+        .theme-btn.active { border-color: #333; }
+        
+        .fade-in { animation: fadeIn 0.6s ease-in; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- Theme Selector -->
+    <div class="theme-selector">
+        <p class="text-xs font-bold mb-3 text-center">カラーテーマ</p>
+        <div class="flex flex-col gap-3">
+            <button onclick="setTheme('')" class="theme-btn active" style="background: linear-gradient(135deg, #C5A059 0%, #1A2E44 100%);" title="ゴールド×ネイビー（デフォルト）"></button>
+            <button onclick="setTheme('theme-burgundy')" class="theme-btn" style="background: linear-gradient(135deg, #C5A059 0%, #8E3B46 100%);" title="ゴールド×バーガンディ"></button>
+            <button onclick="setTheme('theme-royal')" class="theme-btn" style="background: linear-gradient(135deg, #C5A059 0%, #1E3A8A 100%);" title="ゴールド×ロイヤルブルー"></button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed w-full bg-white/95 backdrop-blur-md z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-widest text-secondary">STRATEGIC AI PARTNER</div>
+            <nav class="hidden md:flex gap-8 text-sm">
+                <a href="#about" class="hover:text-primary transition">ABOUT</a>
+                <a href="#service" class="hover:text-primary transition">SERVICE</a>
+                <a href="#voice" class="hover:text-primary transition">VOICE</a>
+                <a href="#contact" class="hover:text-primary transition">CONTACT</a>
+            </nav>
+            <a href="#contact" class="bg-primary text-white px-6 py-2 rounded-full text-sm font-bold hover:opacity-90 transition">無料個別相談</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-white fade-in">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <span class="text-primary font-bold tracking-widest text-sm mb-4 block">FOR BUSY EXECUTIVES</span>
+                <h1 class="text-3xl md:text-5xl leading-tight mb-6 text-secondary">
+                    AIを「最速の秘書」に変え、<br>
+                    経営者の思考を「次の戦略」へ。
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    業務の『高質化』と『余白』を同時に叶える、<br>
+                    伴走型AIコンサルティング。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="inline-block bg-secondary text-white px-10 py-4 rounded-md text-lg font-bold hover:opacity-90 transition shadow-lg text-center">
+                        無料個別相談に申し込む
+                    </a>
+                    <a href="#service" class="inline-block border-2 border-primary text-primary px-10 py-4 rounded-md text-lg font-bold hover:bg-primary hover:text-white transition text-center">
+                        サービス詳細
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 w-full">
+                <div class="h-80 md:h-[500px] w-full rounded-2xl shadow-2xl overflow-hidden">
+                    <!-- メイン写真（写真4） -->
+                    <img src="hero-image.jpg" alt="飯田幸子 - AI戦略秘書パートナー" class="w-full h-full object-cover object-center">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="py-20 bg-accent">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-2xl md:text-4xl text-center mb-12 text-secondary serif">ひとりで、頑張りすぎてはいませんか？</h2>
+            <div class="space-y-4">
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-primary flex items-start hover-lift">
+                    <span class="text-primary mr-4 text-2xl">□</span>
+                    <p class="text-lg">毎日、メール返信や資料作成だけで1日が過ぎていく</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-primary flex items-start hover-lift">
+                    <span class="text-primary mr-4 text-2xl">□</span>
+                    <p class="text-lg">「DXやAI」は気になるが、自分で学ぶ時間はなく、現場も混乱させたくない</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-primary flex items-start hover-lift">
+                    <span class="text-primary mr-4 text-2xl">□</span>
+                    <p class="text-lg">頭の中に次の戦略はあるが、具体化する時間も人手も足りない</p>
+                </div>
+            </div>
+            <div class="mt-12 text-center bg-white p-8 rounded-xl shadow-lg">
+                <p class="font-bold text-secondary text-xl mb-4">その停滞感、AIを「優秀な秘書」に教育することで解決できます。</p>
+                <p class="text-gray-600">経営者の貴重な時間を、本当に価値ある意思決定に使いませんか？</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Section -->
+    <section id="service" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl text-center mb-4 text-secondary serif">提供する3つの価値</h2>
+            <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto">
+                エグゼクティブのための、戦略的AI導入支援プログラム
+            </p>
+            <div class="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-lift border-t-4 border-primary">
+                    <div class="text-primary text-5xl font-bold mb-6">01</div>
+                    <h3 class="text-2xl font-bold mb-4 text-secondary">パーソナルAI秘書の構築</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">メール代筆から経営判断のシミュレーションまで。あなたの思考を理解した「分身」が下書きを完璧にこなします。</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li>✓ メール・文書作成の自動化</li>
+                        <li>✓ 会議議事録の即時要約</li>
+                        <li>✓ 戦略シミュレーション支援</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-lift border-t-4 border-primary">
+                    <div class="text-primary text-5xl font-bold mb-6">02</div>
+                    <h3 class="text-2xl font-bold mb-4 text-secondary">業務の「高質化」と戦略時間</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">数日かかる分析を数分で。アウトプットの質が劇的に上がることで、自信を持って次のスケール戦略へ取り掛かれます。</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li>✓ データ分析の高速化</li>
+                        <li>✓ 戦略立案時間の創出</li>
+                        <li>✓ 意思決定の質向上</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-lift border-t-4 border-primary">
+                    <div class="text-primary text-5xl font-bold mb-6">03</div>
+                    <h3 class="text-2xl font-bold mb-4 text-secondary">社員が自走するAIメンタリング</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">きめ細やかな指導で、社員がAIを味方に。一人ひとりの生産性が上がり、組織全体の残業が減ります。</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li>✓ 社員向けAI研修プログラム</li>
+                        <li>✓ 部門別カスタマイズ支援</li>
+                        <li>✓ 継続的なフォローアップ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievement Section -->
+    <section class="py-20 bg-accent">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-3xl md:text-4xl text-center mb-16 text-secondary serif">導入実績</h2>
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center hover-lift">
+                    <div class="text-5xl font-bold text-primary mb-2">80%</div>
+                    <p class="text-gray-600">業務時間削減<br><span class="text-sm">(平均値)</span></p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center hover-lift">
+                    <div class="text-5xl font-bold text-primary mb-2">3.5x</div>
+                    <p class="text-gray-600">戦略検討時間の増加<br><span class="text-sm">(導入前比較)</span></p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center hover-lift">
+                    <div class="text-5xl font-bold text-primary mb-2">98%</div>
+                    <p class="text-gray-600">クライアント満足度<br><span class="text-sm">(継続率)</span></p>
+                </div>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-lg">
+                <h3 class="text-xl font-bold mb-6 text-secondary">導入企業様の業種</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="text-primary">●</span>
+                        <p>医療法人・クリニック経営</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-primary">●</span>
+                        <p>IT・テクノロジー企業</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-primary">●</span>
+                        <p>コンサルティング業</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-primary">●</span>
+                        <p>士業事務所</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-primary">●</span>
+                        <p>製造業</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-primary">●</span>
+                        <p>不動産・建設業</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voice Section -->
+    <section id="voice" class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-3xl md:text-4xl text-center mb-4 text-secondary serif">お客様の声</h2>
+            <p class="text-center text-gray-600 mb-16">導入いただいた経営者様からの推薦</p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-accent p-8 rounded-xl shadow-lg hover-lift">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0">A</div>
+                        <div>
+                            <p class="font-bold text-secondary">医療法人理事長 A様</p>
+                            <p class="text-sm text-gray-500">従業員50名 / 導入6ヶ月</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        「毎日3時間かかっていた報告書作成が30分に。浮いた時間で新規事業の立ち上げに集中できました。飯田さんの伴走型サポートのおかげで、スタッフも自然にAIを使いこなせるようになりました。」
+                    </p>
+                    <div class="flex gap-1">
+                        <span class="text-primary">★★★★★</span>
+                    </div>
+                </div>
+                <div class="bg-accent p-8 rounded-xl shadow-lg hover-lift">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0">B</div>
+                        <div>
+                            <p class="font-bold text-secondary">IT企業代表 B様</p>
+                            <p class="text-sm text-gray-500">従業員30名 / 導入3ヶ月</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        「AIツールは色々試したが、使いこなせず放置していました。飯田さんは私の業務フローを深く理解し、最適なAI活用法を提案してくれました。今では営業資料作成が10分の1の時間で完成します。」
+                    </p>
+                    <div class="flex gap-1">
+                        <span class="text-primary">★★★★★</span>
+                    </div>
+                </div>
+                <div class="bg-accent p-8 rounded-xl shadow-lg hover-lift">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0">C</div>
+                        <div>
+                            <p class="font-bold text-secondary">コンサルティング会社CEO C様</p>
+                            <p class="text-sm text-gray-500">従業員15名 / 導入4ヶ月</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        「クライアント提案の質が明らかに向上しました。AIで市場分析や競合調査を効率化し、戦略立案に時間を使えるように。女性ならではの細やかな配慮で、チーム全体が前向きに変革を受け入れられました。」
+                    </p>
+                    <div class="flex gap-1">
+                        <span class="text-primary">★★★★★</span>
+                    </div>
+                </div>
+                <div class="bg-accent p-8 rounded-xl shadow-lg hover-lift">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0">D</div>
+                        <div>
+                            <p class="font-bold text-secondary">税理士事務所代表 D様</p>
+                            <p class="text-sm text-gray-500">従業員8名 / 導入2ヶ月</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        「士業特有の文書作成業務がAIで劇的に効率化。顧問先へのレポート作成時間が75%削減され、コンサルティング業務に注力できるようになりました。投資対効果は想像以上です。」
+                    </p>
+                    <div class="flex gap-1">
+                        <span class="text-primary">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="about" class="py-20 bg-accent">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-3xl md:text-4xl text-center mb-16 text-secondary serif">プロフィール</h2>
+            <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12">
+                <div class="flex flex-col md:flex-row gap-10 items-start">
+                    <!-- プロフィール写真（写真3） -->
+                    <div class="w-64 h-64 rounded-2xl overflow-hidden shadow-lg flex-shrink-0">
+                        <img src="profile-image.jpg" alt="飯田幸子プロフィール写真" class="w-full h-full object-cover object-center">
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-3xl font-bold mb-3 text-secondary">飯田 幸子</h3>
+                        <p class="text-primary font-bold text-lg mb-6">株式会社HappySmile 代表取締役</p>
+                        
+                        <div class="space-y-4 text-gray-700 leading-relaxed mb-8">
+                            <p>
+                                AI戦略秘書パートナーとして、経営者の皆様に「時間の余白」と「業務の高質化」を提供しています。
+                            </p>
+                            <p>
+                                医療法人での理事経験を活かし、多忙な経営者の方々が抱える「やるべきことは分かっているが、時間がない」という課題に真摯に向き合ってきました。
+                            </p>
+                            <p>
+                                AIは単なるツールではなく、経営者の「思考の分身」となり得ます。きめ細やかな伴走型サポートで、あなた専用のAI秘書を構築し、経営者としての本来の役割に集中できる環境づくりをお手伝いします。
+                            </p>
+                        </div>
+                        
+                        <div class="border-t border-gray-200 pt-6">
+                            <h4 class="font-bold text-secondary mb-4">経歴・専門性</h4>
+                            <div class="space-y-3 relative pl-8 border-l-2 border-primary">
+                                <div class="relative timeline-item">
+                                    <p class="font-bold">医療法人理事</p>
+                                    <p class="text-sm text-gray-600">経営戦略立案・業務効率化推進</p>
+                                </div>
+                                <div class="relative timeline-item">
+                                    <p class="font-bold">AI活用コンサルタント</p>
+                                    <p class="text-sm text-gray-600">エグゼクティブ向けAI導入支援</p>
+                                </div>
+                                <div class="relative timeline-item">
+                                    <p class="font-bold">株式会社HappySmile 設立</p>
+                                    <p class="text-sm text-gray-600">経営者の「余白創出」をミッションに</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-3xl md:text-4xl text-center mb-4 text-secondary serif">サービス料金</h2>
+            <p class="text-center text-gray-600 mb-16">あなたのビジネスに最適なプランをご用意</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white border-2 border-gray-200 rounded-xl p-8 hover-lift">
+                    <h3 class="text-2xl font-bold mb-4 text-secondary">スターター</h3>
+                    <p class="text-gray-600 mb-6">まずはAIの効果を体験したい方</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-primary">¥300,000</span>
+                        <span class="text-gray-500">/月</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">✓</span>
+                            <span>パーソナルAI秘書構築（基本設定）</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">✓</span>
+                            <span>月2回のオンライン相談（各60分）</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">✓</span>
+                            <span>メール・チャットサポート</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">✓</span>
+                            <span>AI活用マニュアル提供</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block text-center border-2 border-primary text-primary px-6 py-3 rounded-md font-bold hover:bg-primary hover:text-white transition">
+                        詳細を見る
+                    </a>
+                </div>
+                
+                <div class="bg-primary text-white rounded-xl p-8 shadow-2xl transform md:scale-105 relative">
+                    <div class="absolute top-0 right-0 bg-secondary text-white px-4 py-1 rounded-bl-xl rounded-tr-xl text-sm font-bold">
+                        人気No.1
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">プロフェッショナル</h3>
+                    <p class="mb-6 opacity-90">本格的にAIを経営に活かしたい方</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">¥600,000</span>
+                        <span class="opacity-90">/月</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="mt-1">✓</span>
+                            <span>パーソナルAI秘書構築（フルカスタマイズ）</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="mt-1">✓</span>
+                            <span>週1回のオンライン相談（各90分）</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="mt-1">✓</span>
+                            <span>優先メール・チャットサポート</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="mt-1">✓</span>
+                            <span>社員向けAI研修（月1回）</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="mt-1">✓</span>
+                            <span>業務フロー分析・改善提案</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block text-center bg-white text-primary px-6 py-3 rounded-md font-bold hover:bg-secondary hover:text-white transition">
+                        今すぐ始める
+                    </a>
+                </div>
+                
+                <div class="bg-white border-2 border-gray-200 rounded-xl p-8 hover-lift">
+                    <h3 class="text-2xl font-bold mb-4 text-secondary">エンタープライズ</h3>
+                    <p class="text-gray-600 mb-6">組織全体のDX推進をサポート</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-primary">応相談</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">✓</span>
+                            <span>完全カスタマイズAI構築</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">✓</span>
+                            <span>無制限コンサルティング</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">✓</span>
+                            <span>24時間サポート体制</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">✓</span>
+                            <span>全社員向けAI研修プログラム</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">✓</span>
+                            <span>専任コンサルタント配置</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary mt-1">✓</span>
+                            <span>経営戦略コンサルティング</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block text-center border-2 border-primary text-primary px-6 py-3 rounded-md font-bold hover:bg-primary hover:text-white transition">
+                        お問い合わせ
+                    </a>
+                </div>
+            </div>
+            <p class="text-center text-gray-500 text-sm mt-8">※全プラン初月無料相談付き / 最低契約期間3ヶ月</p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-accent">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-3xl md:text-4xl text-center mb-16 text-secondary serif">よくある質問</h2>
+            <div class="space-y-6">
+                <div class="bg-white rounded-xl shadow-md p-6 hover-lift">
+                    <h3 class="font-bold text-lg mb-3 text-secondary flex items-start gap-3">
+                        <span class="text-primary">Q.</span>
+                        <span>AIやITに詳しくなくても大丈夫ですか？</span>
+                    </h3>
+                    <p class="text-gray-600 pl-8">
+                        <span class="text-primary font-bold">A.</span> はい、まったく問題ありません。むしろ、ITに不慣れな経営者の方こそ、私たちのサービスで大きな効果を実感いただいています。専門用語を使わず、あなたの業務に即した説明で、段階的にAI活用をサポートします。
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 hover-lift">
+                    <h3 class="font-bold text-lg mb-3 text-secondary flex items-start gap-3">
+                        <span class="text-primary">Q.</span>
+                        <span>導入までどのくらいの期間がかかりますか？</span>
+                    </h3>
+                    <p class="text-gray-600 pl-8">
+                        <span class="text-primary font-bold">A.</span> 初回相談から2週間程度で基本的なAI秘書の利用を開始できます。その後、1〜2ヶ月かけてあなたの業務に最適化していきます。すぐに効果を実感いただけるよう、優先度の高い業務から着手します。
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 hover-lift">
+                    <h3 class="font-bold text-lg mb-3 text-secondary flex items-start gap-3">
+                        <span class="text-primary">Q.</span>
+                        <span>既存の業務システムとの連携は可能ですか？</span>
+                    </h3>
+                    <p class="text-gray-600 pl-8">
+                        <span class="text-primary font-bold">A.</span> はい、可能です。Gmail、Slack、Notionなど主要なビジネスツールとの連携をサポートします。現在お使いのシステム環境を詳しくヒアリングし、最適な連携方法をご提案いたします。
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 hover-lift">
+                    <h3 class="font-bold text-lg mb-3 text-secondary flex items-start gap-3">
+                        <span class="text-primary">Q.</span>
+                        <span>セキュリティやプライバシーは大丈夫ですか？</span>
+                    </h3>
+                    <p class="text-gray-600 pl-8">
+                        <span class="text-primary font-bold">A.</span> エンタープライズグレードのセキュリティ基準を満たしたAIツールのみを使用し、機密情報の取り扱いについては厳格なガイドラインを設けています。NDAの締結も可能です。
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 hover-lift">
+                    <h3 class="font-bold text-lg mb-3 text-secondary flex items-start gap-3">
+                        <span class="text-primary">Q.</span>
+                        <span>社員への研修も含まれていますか？</span>
+                    </h3>
+                    <p class="text-gray-600 pl-8">
+                        <span class="text-primary font-bold">A.</span> プロフェッショナルプラン以上には、社員向けAI研修が含まれています。経営層だけでなく、組織全体でAIを活用できる体制づくりをサポートします。研修内容は業種・職種に合わせてカスタマイズ可能です。
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 hover-lift">
+                    <h3 class="font-bold text-lg mb-3 text-secondary flex items-start gap-3">
+                        <span class="text-primary">Q.</span>
+                        <span>途中で解約することはできますか？</span>
+                    </h3>
+                    <p class="text-gray-600 pl-8">
+                        <span class="text-primary font-bold">A.</span> 最低契約期間（3ヶ月）終了後は、1ヶ月前のご連絡でいつでも解約可能です。ただし、ほとんどのクライアント様が継続してご利用いただいており、満足度は98%を超えています。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Calendar Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-3xl md:text-4xl text-center mb-4 text-secondary serif">無料相談予約カレンダー</h2>
+            <p class="text-center text-gray-600 mb-12">月3社限定のため、お早めのご予約をおすすめします</p>
+            
+            <div class="bg-accent rounded-xl p-8 shadow-lg mb-8">
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <h3 class="font-bold text-secondary mb-4">1月の空き状況</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between items-center bg-white p-3 rounded">
+                                <span>1月7日（火）14:00-14:30</span>
+                                <span class="text-primary font-bold">◯ 空き</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-white p-3 rounded">
+                                <span>1月10日（金）10:00-10:30</span>
+                                <span class="text-primary font-bold">◯ 空き</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-white p-3 rounded opacity-50">
+                                <span>1月14日（火）15:00-15:30</span>
+                                <span class="text-gray-400">× 満席</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-white p-3 rounded">
+                                <span>1月17日（金）13:00-13:30</span>
+                                <span class="text-primary font-bold">◯ 空き</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-secondary mb-4">2月の空き状況</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between items-center bg-white p-3 rounded">
+                                <span>2月4日（火）10:00-10:30</span>
+                                <span class="text-primary font-bold">◯ 空き</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-white p-3 rounded">
+                                <span>2月7日（金）14:00-14:30</span>
+                                <span class="text-primary font-bold">◯ 空き</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-white p-3 rounded">
+                                <span>2月11日（火）11:00-11:30</span>
+                                <span class="text-primary font-bold">◯ 空き</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-white p-3 rounded">
+                                <span>2月14日（金）15:00-15:30</span>
+                                <span class="text-primary font-bold">◯ 空き</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-600">※ オンライン（Zoom）での実施となります</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="py-20 bg-secondary text-white text-center">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl mb-6 serif">心にゆとりを、経営に翼を。</h2>
+            <p class="mb-4 opacity-90 text-lg">まずは、あなたの業務の「手放し方」からお話ししましょう。</p>
+            <p class="mb-12 opacity-75">30分の無料相談で、あなたの課題に最適なAI活用法をご提案します。</p>
+            
+            <div class="bg-white text-secondary inline-block p-10 rounded-2xl shadow-2xl max-w-2xl w-full">
+                <h3 class="text-2xl font-bold mb-6">無料個別相談お申し込み</h3>
+                <p class="text-sm text-gray-500 mb-8">※きめ細やかなサポート維持のため月3社限定</p>
+                
+                <form class="space-y-6 text-left">
+                    <div>
+                        <label class="block text-sm font-bold mb-2">お名前 <span class="text-red-500">*</span></label>
+                        <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="山田 太郎">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold mb-2">会社名・組織名 <span class="text-red-500">*</span></label>
+                        <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="株式会社サンプル">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold mb-2">メールアドレス <span class="text-red-500">*</span></label>
+                        <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="example@company.com">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold mb-2">電話番号</label>
+                        <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="03-1234-5678">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold mb-2">現在の課題・ご相談内容 <span class="text-red-500">*</span></label>
+                        <textarea required rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="現在抱えている課題や、AIで効率化したい業務について教えてください"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold mb-2">ご希望の相談日時</label>
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option>1月7日（火）14:00-14:30</option>
+                            <option>1月10日（金）10:00-10:30</option>
+                            <option>1月17日（金）13:00-13:30</option>
+                            <option>2月4日（火）10:00-10:30</option>
+                            <option>2月7日（金）14:00-14:30</option>
+                            <option>その他（メッセージ欄にご記入ください）</option>
+                        </select>
+                    </div>
+                </form>
+                
+                <div class="mt-8 space-y-4">
+                    <a href="mailto:happy.smile.lixy@gmail.com?subject=無料個別相談の申し込み&body=お名前：%0D%0A会社名：%0D%0Aメールアドレス：%0D%0A電話番号：%0D%0A現在の課題：%0D%0Aご希望日時：" 
+                       class="block w-full bg-primary text-white py-4 rounded-lg font-bold hover:opacity-90 transition shadow-lg text-lg">
+                        この内容で申し込む
+                    </a>
+                    
+                    <p class="text-xs text-gray-500">
+                        または直接メールでお問い合わせ:<br>
+                        <a href="mailto:happy.smile.lixy@gmail.com" class="text-primary hover:underline font-bold">
+                            happy.smile.lixy@gmail.com
+                        </a>
+                    </p>
+                </div>
+                
+                <div class="mt-8 pt-6 border-t border-gray-200">
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        <span class="font-bold text-secondary block mb-2">相談当日の流れ</span>
+                        1. 現在の業務課題のヒアリング（10分）<br>
+                        2. AI活用の具体的な提案（15分）<br>
+                        3. 質疑応答・次のステップの説明（5分）
+                    </p>
+                </div>
+            </div>
+            
+            <p class="mt-8 opacity-75 text-sm">強引な営業は一切いたしません。まずはお気軽にご相談ください。</p>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-white border-t border-gray-200">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-6">
+                <h3 class="text-xl font-bold text-secondary mb-2">株式会社HappySmile</h3>
+                <p class="text-gray-600">AI戦略秘書パートナー</p>
+            </div>
+            <div class="mb-6 text-sm text-gray-600">
+                <p class="mb-2">代表取締役: 飯田 幸子</p>
+                <p>Email: <a href="mailto:happy.smile.lixy@gmail.com" class="text-primary hover:underline">happy.smile.lixy@gmail.com</a></p>
+            </div>
+            <p class="text-xs text-gray-400">&copy; 2024 株式会社HappySmile. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function setTheme(theme) {
+            document.body.className = theme + ' bg-slate-50';
+            
+            // Update active button
+            const buttons = document.querySelectorAll('.theme-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
